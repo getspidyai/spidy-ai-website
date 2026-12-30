@@ -7,7 +7,7 @@ nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.cla
 const log = document.getElementById('chatLog');
 const answers = {
   price: 'Sample salon prices: Haircut ₹100, Buzz cut ₹120, Machine cut ₹150, Shave ₹70. Your chatbot will use your real price list.',
-  timing: 'Sample timing: Open 9 AM – 9 PM, all days. Your chatbot will answer with your shop timing.',
+  timing: 'Sample timing: Open 9 AM to 9 PM, all days. Your chatbot will answer with your shop timing.',
   location: 'Sample location answer with map link will be added for your business address.',
   booking: 'Sure! Booking panna unga name + date + time sollunga. Example: Arun, tomorrow 6 PM.',
   default: 'Puriyudhu! Idhu demo assistant. Real chatbot unga business details vachu answer pannum. More details ku Instagram @getspidyai la DM pannunga.'
@@ -46,42 +46,42 @@ document.getElementById('chatForm').addEventListener('submit', e => {
 let chatMode = 'spidy';
 const chatData = {
   spidy: {
-    label: '● Real Spidy AI assistant — ask about Spidy AI',
-    greet: 'Vanakkam! Naan Spidy AI assistant. Price, services, timing, location, booking / free demo, contact — Tamil or English la kelunga. Ask me in Tamil or English.',
+    label: 'Real Spidy AI assistant, ask about Spidy AI',
+    greet: 'Vanakkam! Naan Spidy AI assistant. Price, services, timing, location, booking / free demo, contact, Tamil or English la kelunga. Ask me in Tamil or English.',
     quick: [['Price / விலை evlo?','price'],['Services / சேவைகள் enna?','services'],['Timing / நேரம்','timing'],['Location / இடம் enga?','location'],['Book free demo','booking'],['Contact / தொடர்பு','contact']],
-    price: 'Spidy AI price: Starter ₹4,999 setup + ₹999/month. Growth ₹9,999 setup + ₹1,999/month. First free demo paathutu decide pannunga — see the free demo first, then decide.',
-    services: 'Spidy AI services: 1) Business website, 2) Customer-reply chatbot (Tamil + English), 3) Automation — reminders, follow-ups, enquiry alerts, 4) Data reports. Salons, clinics, shops, restaurants and service businesses ku useful.',
-    timing: 'Indha chatbot 24x7 reply pannum. Free demo ku eppo venalum message pannunga — message any time for a free demo, and we will reply to arrange it.',
-    location: 'Spidy AI is based in Acharapakkam, Chengalpattu district, Tamil Nadu. Service online la yum kidaikkum — we also work online.',
+    price: 'Spidy AI price: Starter ₹4,999 setup + ₹999/month. Growth ₹9,999 setup + ₹1,999/month. First free demo paathutu decide pannunga, see the free demo first, then decide.',
+    services: 'Spidy AI services: 1) Business website, 2) Customer-reply chatbot (Tamil + English), 3) Automation, reminders, follow-ups, enquiry alerts, 4) Data reports. Salons, clinics, shops, restaurants and service businesses ku useful.',
+    timing: 'Indha chatbot 24x7 reply pannum. Free demo ku eppo venalum message pannunga, message any time for a free demo, and we will reply to arrange it.',
+    location: 'Spidy AI is based in Acharapakkam, Chengalpattu district, Tamil Nadu. Service online la yum kidaikkum, we also work online.',
     booking: 'Free demo book panna: Instagram @getspidyai la DM pannunga, illa getspidyai@gmail.com ku email pannunga. Unga business type (salon/clinic/shop), venum service, preferred date + time sollunga.',
     contact: 'Contact Spidy AI: Instagram @getspidyai (instagram.com/getspidyai) or email getspidyai@gmail.com.',
-    hello: 'Vanakkam! Price, services, timing, location, illa free demo booking — edhu venum? What would you like to know?',
+    hello: 'Vanakkam! Price, services, timing, location, illa free demo booking, edhu venum? What would you like to know?',
     fallback: 'Puriyudhu! Price, services, timing, location, booking / free demo, contact pathi kelunga. Vera kelvi na Instagram @getspidyai illa getspidyai@gmail.com la kelunga.'
   },
   salon: {
-    label: 'Demo only — sample salon, not a real client',
+    label: 'Demo only, sample salon, not a real client',
     greet: 'Demo only: Vanakkam! Idhu sample salon demo, real client illa. Price, timing, location, booking kelunga.',
     quick: [['Haircut price evlo?','price'],['Timing enna?','timing'],['Location enga?','location'],['Book panna venum','booking']],
     price: 'Demo sample prices: Haircut ₹100, Buzz cut ₹120, Machine cut ₹150, Shave ₹70. Real chatbot unga salon oda real price list use pannum.',
     services: 'Demo sample services: haircut, buzz cut, machine cut, shave. Real chatbot unga services list vachu answer pannum.',
-    timing: 'Demo sample timing: Open 9 AM – 9 PM, all days. Real chatbot unga shop timing sollum.',
+    timing: 'Demo sample timing: Open 9 AM to 9 PM, all days. Real chatbot unga shop timing sollum.',
     location: 'Demo only: inga unga salon address + Google Maps link varum. This is where your salon address and map link will appear.',
     booking: 'Demo booking: unga name + service + date + time sollunga. Example: Arun, haircut, tomorrow 6 PM.',
-    contact: 'Demo only: inga unga salon contact varum. Indha demo Spidy AI build panninadhu — @getspidyai.',
-    hello: 'Demo only: Vanakkam! Price, timing, location, booking — edhu venum?',
+    contact: 'Demo only: inga unga salon contact varum. Indha demo Spidy AI build panninadhu, @getspidyai.',
+    hello: 'Demo only: Vanakkam! Price, timing, location, booking, edhu venum?',
     fallback: 'Demo only: price, timing, location, booking pathi kelunga. Real salon chatbot unga details vachu answer pannum.'
   },
   clinic: {
-    label: 'Demo only — sample clinic, not a real client',
+    label: 'Demo only, sample clinic, not a real client',
     greet: 'Demo only: Vanakkam! Idhu sample clinic demo, real client illa. Consultation price, timing, location, appointment booking kelunga.',
     quick: [['Consultation price evlo?','price'],['Clinic timing enna?','timing'],['Location enga?','location'],['Appointment book panna venum','booking']],
     price: 'Demo sample price: consultation ₹300. Real chatbot unga clinic oda real fees sollum.',
     services: 'Demo sample: general consultation and appointment booking. Real chatbot unga clinic services list vachu answer pannum.',
-    timing: 'Demo sample timing: 9 AM – 1 PM and 5 PM – 9 PM. Real chatbot unga clinic timing sollum.',
+    timing: 'Demo sample timing: 9 AM to 1 PM and 5 PM to 9 PM. Real chatbot unga clinic timing sollum.',
     location: 'Demo only: inga unga clinic address + Google Maps link varum. This is where your clinic address and map link will appear.',
-    booking: 'Demo appointment: unga name + date + preferred time sollunga. Example: Priya, tomorrow 10 AM. Urgent problem na clinic ku direct aa contact pannunga — for urgent problems, contact the clinic directly.',
-    contact: 'Demo only: inga unga clinic contact varum. Indha demo Spidy AI build panninadhu — @getspidyai.',
-    hello: 'Demo only: Vanakkam! Price, timing, location, appointment booking — edhu venum?',
+    booking: 'Demo appointment: unga name + date + preferred time sollunga. Example: Priya, tomorrow 10 AM. Urgent problem na clinic ku direct aa contact pannunga, for urgent problems, contact the clinic directly.',
+    contact: 'Demo only: inga unga clinic contact varum. Indha demo Spidy AI build panninadhu, @getspidyai.',
+    hello: 'Demo only: Vanakkam! Price, timing, location, appointment booking, edhu venum?',
     fallback: 'Demo only: price, timing, location, appointment booking pathi kelunga. Medical advice ku doctor kitta direct aa kelunga.'
   }
 };
@@ -96,7 +96,7 @@ function reply(q) {
   else if (/time|timing|open|close|eppo|நேரம்|எப்போ/.test(t)) key = 'timing';
   else if (/location|address|enga|map|where|இடம்|எங்கே|முகவரி/.test(t)) key = 'location';
   else if (/contact|instagram|email|mail|dm|தொடர்பு/.test(t)) key = 'contact';
-  setTimeout(() => addMsg(d[key] || d.fallback, 'bot'), 350);
+  const typing = document.createElement('div'); typing.className = 'msg bot typing'; typing.textContent = 'Typing'; log.appendChild(typing); log.scrollTop = log.scrollHeight; setTimeout(() => { typing.remove(); addMsg(d[key] || d.fallback, 'bot'); }, 500);
 }
 (function setupChatTabs() {
   const section = document.getElementById('demo');
@@ -104,7 +104,7 @@ function reply(q) {
   const h2 = section.querySelector('h2');
   const sub = section.querySelector('.sub');
   if (h2) h2.textContent = 'Ask it something.';
-  if (sub) sub.textContent = 'The Spidy AI tab answers real questions about Spidy AI. The salon and clinic tabs are demos only — sample businesses, not real clients — so you can hear how yours would sound.';
+  if (sub) sub.textContent = 'The Spidy AI tab answers real questions about Spidy AI. The salon and clinic tabs are demos only, sample businesses, not real clients, so you can hear how yours would sound.';
   const style = document.createElement('style');
   style.textContent = '.chat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.chat-tabs button{border:1px solid #d7e3f4;background:#fff;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}.chat-tabs button.active{background:#0b5fff;color:#fff;border-color:#0b5fff}.chat-label{font-size:.9rem;font-weight:700;margin:0 0 10px;color:#0b5fff}';
   document.head.appendChild(style);
@@ -162,35 +162,35 @@ function reply(q) {
       aTiming: 'This chatbot replies 24×7. Message any time to arrange a free demo.',
       aLocation: 'Spidy AI is based in Acharapakkam, Chengalpattu district, Tamil Nadu. We also work online.',
       aContact: 'Instagram @getspidyai or email getspidyai@gmail.com.',
-      askName: 'Great — for a free demo, what is your name? You can also tap Skip.', askBusiness: 'What is your business? For example: salon, clinic, shop, restaurant.',
-      askContact: 'Your email or mobile number, only if you wish to share it — or tap Skip.',
-      ready: 'Your enquiry is ready. This website does not store your details. Tap below and your email app will open addressed to getspidyai@gmail.com — please press send there.',
-      sendEmail: '✉️ Send enquiry by email', fallback: 'I can help with price, services, timing, location, contact, or booking a free demo. What would you like?' },
+      askName: 'Great, for a free demo, what is your name? You can also tap Skip.', askBusiness: 'What is your business? For example: salon, clinic, shop, restaurant.',
+      askContact: 'Your email or mobile number, only if you wish to share it, or tap Skip.',
+      ready: 'Your enquiry is ready. This website does not store your details. Tap below and your email app will open addressed to getspidyai@gmail.com, please press send there.',
+      sendEmail: 'Send enquiry by email', fallback: 'I can help with price, services, timing, location, contact, or booking a free demo. What would you like?' },
     ta: { greet: 'வணக்கம்! நான் Spidy AI உதவியாளர். உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்:', price: 'விலை', services: 'சேவைகள்', demo: 'இலவச டெமோ', timing: 'நேரம்', location: 'இடம்', contact: 'தொடர்பு', skip: 'தவிர் (Skip)', send: 'அனுப்பு', ph: 'உங்கள் செய்தியை எழுதவும்…',
       aPrice: 'Starter: ₹4,999 அமைப்பு + மாதம் ₹999. Growth: ₹9,999 அமைப்பு + மாதம் ₹1,999. முதலில் இலவச டெமோ பார்த்து முடிவு செய்யுங்கள்.',
       aServices: 'வணிக இணையதளம், தமிழ் + ஆங்கில வாடிக்கையாளர் பதில் சாட்பாட், ஆட்டோமேஷன் (நினைவூட்டல், follow-up, enquiry alert), தரவு அறிக்கைகள் செய்கிறோம்.',
       aTiming: 'இந்த சாட்பாட் 24×7 பதில் தரும். இலவச டெமோவுக்கு எப்போது வேண்டுமானாலும் செய்தி அனுப்புங்கள்.',
       aLocation: 'Spidy AI, அச்சரப்பாக்கம், செங்கல்பட்டு மாவட்டம், தமிழ்நாடு. ஆன்லைனிலும் சேவை உண்டு.',
       aContact: 'Instagram @getspidyai அல்லது மின்னஞ்சல் getspidyai@gmail.com.',
-      askName: 'நன்றி — இலவச டெமோவுக்கு உங்கள் பெயர் என்ன? Skip-ம் செய்யலாம்.', askBusiness: 'உங்கள் வணிகம் என்ன? உதாரணம்: சலூன், கிளினிக், கடை, உணவகம்.',
-      askContact: 'நீங்கள் விரும்பினால் மட்டும் உங்கள் மின்னஞ்சல் அல்லது மொபைல் எண் — இல்லையெனில் Skip செய்யுங்கள்.',
-      ready: 'உங்கள் enquiry தயார். இந்த இணையதளம் உங்கள் விவரங்களைச் சேமிக்காது. கீழே தட்டினால் getspidyai@gmail.com-க்கு உங்கள் மின்னஞ்சல் செயலி திறக்கும் — அங்கே send அழுத்துங்கள்.',
-      sendEmail: '✉️ மின்னஞ்சலில் enquiry அனுப்பு', fallback: 'விலை, சேவைகள், நேரம், இடம், தொடர்பு அல்லது இலவச டெமோ பற்றி உதவ முடியும். எது வேண்டும்?' },
+      askName: 'நன்றி, இலவச டெமோவுக்கு உங்கள் பெயர் என்ன? Skip-ம் செய்யலாம்.', askBusiness: 'உங்கள் வணிகம் என்ன? உதாரணம்: சலூன், கிளினிக், கடை, உணவகம்.',
+      askContact: 'நீங்கள் விரும்பினால் மட்டும் உங்கள் மின்னஞ்சல் அல்லது மொபைல் எண், இல்லையெனில் Skip செய்யுங்கள்.',
+      ready: 'உங்கள் enquiry தயார். இந்த இணையதளம் உங்கள் விவரங்களைச் சேமிக்காது. கீழே தட்டினால் getspidyai@gmail.com-க்கு உங்கள் மின்னஞ்சல் செயலி திறக்கும், அங்கே send அழுத்துங்கள்.',
+      sendEmail: 'மின்னஞ்சலில் enquiry அனுப்பு', fallback: 'விலை, சேவைகள், நேரம், இடம், தொடர்பு அல்லது இலவச டெமோ பற்றி உதவ முடியும். எது வேண்டும்?' },
     tg: { greet: 'Vanakkam! Naan Spidy AI assistant. Unga language select pannunga:', price: 'Price evlo?', services: 'Services enna?', demo: 'Free demo book panna', timing: 'Timing', location: 'Location enga?', contact: 'Contact', skip: 'Skip', send: 'Send', ph: 'Message type pannunga…',
       aPrice: 'Starter ₹4,999 setup + ₹999/month. Growth ₹9,999 setup + ₹1,999/month. First free demo paathutu decide pannunga.',
-      aServices: 'Business website, Tamil + English customer-reply chatbot, automation (reminders, follow-ups, enquiry alerts), data reports — ellame seivom.',
+      aServices: 'Business website, Tamil + English customer-reply chatbot, automation (reminders, follow-ups, enquiry alerts), data reports, ellame seivom.',
       aTiming: 'Indha chatbot 24×7 reply pannum. Free demo ku eppo venalum message pannunga.',
       aLocation: 'Spidy AI, Acharapakkam, Chengalpattu district, Tamil Nadu. Online layum service undu.',
       aContact: 'Instagram @getspidyai illa email getspidyai@gmail.com.',
-      askName: 'Super — free demo ku unga name enna? Skip um pannalam.', askBusiness: 'Unga business enna? Example: salon, clinic, shop, restaurant.',
-      askContact: 'Neenga virumbina mattum unga email illa mobile number — illana Skip pannunga.',
-      ready: 'Unga enquiry ready. Indha website unga details store pannaadhu. Keezha tap panna getspidyai@gmail.com ku unga email app open aagum — anga send press pannunga.',
-      sendEmail: '✉️ Email la enquiry anuppu', fallback: 'Price, services, timing, location, contact, illa free demo booking — edhu venum?' }
+      askName: 'Super, free demo ku unga name enna? Skip um pannalam.', askBusiness: 'Unga business enna? Example: salon, clinic, shop, restaurant.',
+      askContact: 'Neenga virumbina mattum unga email illa mobile number, illana Skip pannunga.',
+      ready: 'Unga enquiry ready. Indha website unga details store pannaadhu. Keezha tap panna getspidyai@gmail.com ku unga email app open aagum, anga send press pannunga.',
+      sendEmail: 'Email la enquiry anuppu', fallback: 'Price, services, timing, location, contact, illa free demo booking, edhu venum?' }
   };
   let lang = 'tg', step = null;
   const data = { name: '', business: '', contact: '' };
   const style = document.createElement('style');
-  style.textContent = '#spidyFloatBtn{position:fixed;right:16px;bottom:16px;z-index:9999;border:0;border-radius:999px;padding:14px 20px;background:linear-gradient(135deg,#ff5a3c,#ff2e7e);color:#fff;font-weight:800;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer}#spidyFloatPanel{position:fixed;right:16px;bottom:76px;z-index:9999;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 100px));background:#0d1530;color:#fff;border:1px solid #2a3a6b;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;font-family:inherit}#spidyFloatPanel[hidden]{display:none}.sf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#131f45;font-weight:800}.sf-head select{max-width:130px;border-radius:8px;padding:6px}.sf-head button{background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer}.sf-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.sf-msg{max-width:88%;padding:10px 12px;border-radius:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}.sf-bot{background:#1d2c5c;align-self:flex-start}.sf-user{background:#0b5fff;align-self:flex-end}.sf-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 10px}.sf-quick button,.sf-quick a{border:1px solid #3b5296;background:#16224a;color:#fff;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}.sf-form{display:flex;gap:8px;padding:10px 12px 12px}.sf-form input{flex:1;min-width:0;border-radius:999px;border:1px solid #3b5296;background:#0a1128;color:#fff;padding:11px 14px}.sf-form button{border:0;border-radius:999px;padding:11px 18px;background:#ff5a3c;color:#fff;font-weight:800;cursor:pointer}@media(max-width:480px){#spidyFloatBtn{right:12px;bottom:12px}#spidyFloatPanel{right:12px;bottom:70px;width:calc(100vw - 24px)}}';
+  style.textContent = '#spidyFloatBtn{position:fixed;right:16px;bottom:16px;z-index:9999;border:0;border-radius:999px;padding:14px 20px;background:#33291f;color:#fff;font-weight:800;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer}#spidyFloatPanel{position:fixed;right:16px;bottom:76px;z-index:9999;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 100px));background:#0d1530;color:#fff;border:1px solid #2a3a6b;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;font-family:inherit}#spidyFloatPanel[hidden]{display:none}.sf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#131f45;font-weight:800}.sf-head select{max-width:130px;border-radius:8px;padding:6px}.sf-head button{background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer}.sf-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.sf-msg{max-width:88%;padding:10px 12px;border-radius:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}.sf-bot{background:#1d2c5c;align-self:flex-start}.sf-user{background:#0b5fff;align-self:flex-end}.sf-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 10px}.sf-quick button,.sf-quick a{border:1px solid #3b5296;background:#16224a;color:#fff;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}.sf-form{display:flex;gap:8px;padding:10px 12px 12px}.sf-form input{flex:1;min-width:0;border-radius:999px;border:1px solid #3b5296;background:#0a1128;color:#fff;padding:11px 14px}.sf-form button{border:0;border-radius:999px;padding:11px 18px;background:#ff5a3c;color:#fff;font-weight:800;cursor:pointer}@media(max-width:480px){#spidyFloatBtn{right:12px;bottom:12px}#spidyFloatPanel{right:12px;bottom:70px;width:calc(100vw - 24px)}}';
   document.head.appendChild(style);
   const btn = document.createElement('button');
   btn.id = 'spidyFloatBtn'; btn.type = 'button'; btn.textContent = 'Chat with us'; btn.setAttribute('aria-label', 'Open Spidy AI chatbot');
@@ -236,7 +236,7 @@ function reply(q) {
   function openChat() { panel.hidden = false; try { sessionStorage.setItem('spidyFloatOpened', '1'); } catch (e) {} }
   btn.addEventListener('click', () => { panel.hidden = !panel.hidden; if (!panel.hidden) openChat(); });
   panel.querySelector('#sfClose').addEventListener('click', () => { panel.hidden = true; });
-  msg('Vanakkam! 👋 I am the Spidy AI assistant. / வணக்கம்! நான் Spidy AI உதவியாளர். Choose your language:', 'bot');
+  msg('Vanakkam! I am the Spidy AI assistant. / வணக்கம்! நான் Spidy AI உதவியாளர். Choose your language:', 'bot');
   setQuick([['தமிழ் (Tamil)','lang:ta'],['English','lang:en'],['Other (Tanglish)','lang:tg']]);
   quickEl.addEventListener('click', e => { const b = e.target.closest('button[data-k^="lang:"]'); if (b) chooseLang(b.dataset.k.slice(5)); });
   let already = false; try { already = !!sessionStorage.getItem('spidyFloatOpened'); } catch (e) {}
