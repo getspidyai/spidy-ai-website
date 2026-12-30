@@ -1,4 +1,4 @@
-document.getElementById('year').textContent = new Date().getFullYear();
+const yearEl = document.getElementById('year'); if (yearEl) yearEl.textContent = new Date().getFullYear();
 const menuBtn = document.getElementById('menuBtn');
 const nav = document.querySelector('.nav nav');
 menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
@@ -103,8 +103,8 @@ function reply(q) {
   if (!section || !log) return;
   const h2 = section.querySelector('h2');
   const sub = section.querySelector('.sub');
-  if (h2) h2.textContent = 'Chat with Spidy AI — real assistant, plus salon & clinic demos';
-  if (sub) sub.textContent = 'The Spidy AI tab answers real questions about Spidy AI in Tamil and English. Salon and clinic tabs are demos only — sample businesses, not real clients.';
+  if (h2) h2.textContent = 'Ask it something.';
+  if (sub) sub.textContent = 'The Spidy AI tab answers real questions about Spidy AI. The salon and clinic tabs are demos only — sample businesses, not real clients — so you can hear how yours would sound.';
   const style = document.createElement('style');
   style.textContent = '.chat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.chat-tabs button{border:1px solid #d7e3f4;background:#fff;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}.chat-tabs button.active{background:#0b5fff;color:#fff;border-color:#0b5fff}.chat-label{font-size:.9rem;font-weight:700;margin:0 0 10px;color:#0b5fff}';
   document.head.appendChild(style);
@@ -193,7 +193,7 @@ function reply(q) {
   style.textContent = '#spidyFloatBtn{position:fixed;right:16px;bottom:16px;z-index:9999;border:0;border-radius:999px;padding:14px 20px;background:linear-gradient(135deg,#ff5a3c,#ff2e7e);color:#fff;font-weight:800;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer}#spidyFloatPanel{position:fixed;right:16px;bottom:76px;z-index:9999;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 100px));background:#0d1530;color:#fff;border:1px solid #2a3a6b;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;font-family:inherit}#spidyFloatPanel[hidden]{display:none}.sf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#131f45;font-weight:800}.sf-head select{max-width:130px;border-radius:8px;padding:6px}.sf-head button{background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer}.sf-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.sf-msg{max-width:88%;padding:10px 12px;border-radius:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}.sf-bot{background:#1d2c5c;align-self:flex-start}.sf-user{background:#0b5fff;align-self:flex-end}.sf-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 10px}.sf-quick button,.sf-quick a{border:1px solid #3b5296;background:#16224a;color:#fff;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}.sf-form{display:flex;gap:8px;padding:10px 12px 12px}.sf-form input{flex:1;min-width:0;border-radius:999px;border:1px solid #3b5296;background:#0a1128;color:#fff;padding:11px 14px}.sf-form button{border:0;border-radius:999px;padding:11px 18px;background:#ff5a3c;color:#fff;font-weight:800;cursor:pointer}@media(max-width:480px){#spidyFloatBtn{right:12px;bottom:12px}#spidyFloatPanel{right:12px;bottom:70px;width:calc(100vw - 24px)}}';
   document.head.appendChild(style);
   const btn = document.createElement('button');
-  btn.id = 'spidyFloatBtn'; btn.type = 'button'; btn.textContent = '💬 Chat'; btn.setAttribute('aria-label', 'Open Spidy AI chatbot');
+  btn.id = 'spidyFloatBtn'; btn.type = 'button'; btn.textContent = 'Chat with us'; btn.setAttribute('aria-label', 'Open Spidy AI chatbot');
   const panel = document.createElement('section');
   panel.id = 'spidyFloatPanel'; panel.hidden = true; panel.setAttribute('aria-label', 'Spidy AI chatbot');
   panel.innerHTML = '<div class="sf-head"><span>Spidy AI</span><select id="sfLang" aria-label="Language"><option value="">Language</option><option value="ta">தமிழ் (Tamil)</option><option value="en">English</option><option value="tg">Other (Tanglish)</option></select><button type="button" id="sfClose" aria-label="Close chat">×</button></div><div class="sf-log" id="sfLog"></div><div class="sf-quick" id="sfQuick"></div><form class="sf-form" id="sfForm"><input id="sfInput" autocomplete="off" placeholder="Message…"><button type="submit" id="sfSend">Send</button></form>';
