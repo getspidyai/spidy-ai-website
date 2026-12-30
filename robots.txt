@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://getspidyai.github.io/spidy-ai-website/sitemap.xml
+
+
