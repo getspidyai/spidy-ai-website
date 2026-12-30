@@ -115,7 +115,7 @@ function reply(q) {
   const label = document.createElement('p');
   label.className = 'chat-label';
   label.id = 'chatLabel';
-  const chatBox = section.querySelector('.chat');
+  const chatBox = section.querySelector('.demo-box');
   chatBox.parentNode.insertBefore(tabs, chatBox);
   chatBox.parentNode.insertBefore(label, chatBox);
   const quick = section.querySelector('.quick');
