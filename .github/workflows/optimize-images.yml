@@ -1,0 +1,30 @@
+name: Optimize images
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - assets/spidy-logo.jpg
+permissions:
+  contents: write
+jobs:
+  logo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate resized WebP logo
+        run: |
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          from PIL import Image
+          im = Image.open('assets/spidy-logo.jpg').convert('RGB')
+          for size in (84, 168):
+              im.resize((size, size), Image.LANCZOS).save(f'assets/spidy-logo-{size}.webp', 'WEBP', quality=82, method=6)
+          PY
+          ls -lh assets/
+      - name: Commit optimized logo
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/spidy-logo-84.webp assets/spidy-logo-168.webp
+          git diff --cached --quiet || git commit -m 'Add resized WebP logo [skip ci]'
+          git push
