@@ -177,3 +177,16 @@ h1{font-size:clamp(3.4rem,7.2vw,6.6rem)}
 .cta-banner h2{font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:1.02}
 @media(max-width:920px){.work-grid{grid-template-columns:1fr}.film-frame{grid-template-columns:1fr}.film-side{border-left:0;border-top:1px solid #8a7558}.preview-chat{min-height:0}}
 @media(max-width:720px){h1{font-size:3.2rem}.film-inner{padding:72px 5vw}.film-steps{padding:6px 22px}.film-steps p{grid-template-columns:58px 1fr}}
+
+/* Apple design principles polish */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:-.011em}
+h1,h2,h3{letter-spacing:-.022em;line-height:1.08;text-wrap:balance}
+p{line-height:1.65;text-wrap:pretty}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.nav{backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.section{padding-block:clamp(72px,10vw,128px)}
+.hero{padding-block:clamp(64px,9vw,120px)}
+@media(max-width:640px){.nav{align-items:center}.nav nav a{padding-block:10px}.section{padding-block:64px}}
